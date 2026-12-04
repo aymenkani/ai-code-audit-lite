@@ -1,0 +1,14 @@
+name: Vulnerable PR Triage Demo
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Print PR title
+        run: echo "Auditing ${{ github.event.pull_request.title }}"

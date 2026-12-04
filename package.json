@@ -1,0 +1,46 @@
+{
+  "name": "ai-code-audit-lite",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI security scanner & Open-Core Agent Skills (Claude Code, Cursor, Codex) for catching AI-generated code traps, secret leaks, Next.js/MCP/SQL sinks, and CI/CD exploits.",
+  "type": "module",
+  "bin": {
+    "ai-code-audit": "./bin/cli.mjs",
+    "ai-code-audit-lite": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "skills/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node bin/cli.mjs scan examples/vulnerable-demo"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "security",
+    "code-audit",
+    "appsec",
+    "devsecops",
+    "agent-skills",
+    "claude-code",
+    "cursor",
+    "codex",
+    "nextjs",
+    "mcp",
+    "owasp",
+    "sarif",
+    "vibe-coding"
+  ],
+  "author": "Aymen Kani",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aymenkani/ai-code-audit-lite.git"
+  },
+  "homepage": "https://github.com/aymenkani/ai-code-audit-lite#readme"
+}

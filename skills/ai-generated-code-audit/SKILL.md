@@ -63,8 +63,8 @@ rg -n "@ts-ignore|@ts-nocheck|@ts-expect-error|as any\b|eslint-disable|# type: i
 Run targeted pattern sweeps for the highest-frequency vibe-coding security defects:
 
 ```bash
-# Fallback secrets & hardcoded credentials (source files only; never read .env* files)
-rg -n "(JWT_SECRET|SESSION_SECRET|API_KEY|SECRET_KEY|ENCRYPTION_KEY).{0,30}(\|\||\?\?|getenv\([^,]+,\s*['\"])" src/ app/ --glob '!.env*'
+# Locate candidate files with fallback secret assignments (filenames ONLY via -l so secret literals never enter model context)
+rg -l "(JWT_SECRET|SESSION_SECRET|API_KEY|SECRET_KEY|ENCRYPTION_KEY).{0,30}(\|\||\?\?|getenv\([^,]+,\s*['\"])" src/ app/ --glob '!.env*'
 
 # TLS verification disabled & permissive CORS
 rg -n "NODE_TLS_REJECT_UNAUTHORIZED|rejectUnauthorized:\s*false|verify\s*=\s*False|origin:\s*(true|['\"]\*['\"])|allow_origins\s*=\s*\[['\"]\*['\"]\]" src/ app/
@@ -92,7 +92,7 @@ LLMs routinely invent security flags that type-check via loose signatures or old
    - Flag `jwt.verify()` / Python `jwt.decode()` without an explicit `algorithms: ['HS256']` (or `['EdDSA']`) allowlist.
    - Flag `crypto.createCipher` (removed in Node 22+), `md5`/`sha1` for passwords or HMAC-less integrity checks, static IVs, and `ECB` mode.
 3. **Detect package slopsquatting before install**:
-   - Any dependency not present on `main` must pass registry age, maintainer, and `scripts` checks (`npm view <pkg> scripts` to catch `postinstall` payloads) before running `npm install` or `pip install`.
+   - Flag any dependency added outside the committed lockfile (`package-lock.json`, `pnpm-lock.yaml`, `uv.lock`) and ask the developer to verify package existence, age, maintainer, and `postinstall` scripts on npmjs.com / pypi.org before running `npm ci --ignore-scripts` or `pip install --require-hashes` (avoid fetching untrusted third-party registry descriptions directly into model context).
 
 ### Phase 4: Server-Side AuthZ, DTO & Concurrency Taint Trace
 

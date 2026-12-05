@@ -192,7 +192,8 @@ app.patch('/api/invoices/:id', requireAuth, async (req, res) => {
 
 ```bash
 # Scan TypeScript/JavaScript & Python repositories for high-signal LLM traps
-rg -n "(JWT_SECRET|SECRET_KEY|SESSION_SECRET).{0,25}(\|\||\?\?|getenv\([^)]+,)" src/ app/
+# Filenames ONLY (-l) so hardcoded/fallback secret literals are never printed into model context
+rg -l "(JWT_SECRET|SECRET_KEY|SESSION_SECRET).{0,25}(\|\||\?\?|getenv\([^)]+,)" src/ app/ --glob '!.env*'
 rg -n "NODE_TLS_REJECT_UNAUTHORIZED|rejectUnauthorized:\s*false|verify\s*=\s*False" src/ app/
 rg -n "origin:\s*(true|['\"]\*['\"])|allow_origins\s*=\s*\[['\"]\*['\"]\]" src/ app/
 rg -n "Math\.random\(|random\.(randint|choice|random)\(|dangerouslySetInnerHTML" src/ app/

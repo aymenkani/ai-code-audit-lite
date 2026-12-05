@@ -12,9 +12,12 @@ Before reading business logic line by line, run a diff-scoped scan on a **user-a
 # List newly added routes, Server Actions, and dependency manifests first (filenames only)
 git diff --name-only main...HEAD -- ':!.env*' | rg "(route\.ts|actions\.ts|middleware\.ts|controller|router|package\.json|requirements|pyproject)"
 
-# Inspect only added/modified lines in source files for high-signal security smells
+# List files containing potential fallback secret assignments (filenames only via -l; never print secret literals)
+rg -l "(JWT_SECRET|SESSION_SECRET|API_KEY|SECRET_KEY).{0,30}(\|\||\?\?|getenv\([^,]+,)" src/ app/ --glob '!.env*'
+
+# Inspect only added/modified lines in source files for non-secret structural security smells
 git diff -U3 main...HEAD -- src/ app/ ':!.env*' | rg "^\+" | rg -n \
-  "as any|@ts-ignore|eslint-disable|TODO|FIXME|dev-secret|rejectUnauthorized|verify=False|Math\.random|dangerouslySetInnerHTML|\$queryRawUnsafe|findMany\(\s*\)|catch\s*\([^)]*\)\s*\{\s*\}"
+  "as any|@ts-ignore|eslint-disable|TODO|FIXME|rejectUnauthorized|verify=False|Math\.random|dangerouslySetInnerHTML|\$queryRawUnsafe|findMany\(\s*\)|catch\s*\([^)]*\)\s*\{\s*\}"
 ```
 
 ---

@@ -53,8 +53,8 @@ find . -maxdepth 3 -not -path '*/node_modules/*' -not -path '*/.git/*' -not -nam
 ls -la package.json pnpm-lock.yaml pyproject.toml requirements.txt next.config.* Dockerfile* docker-compose* .gitignore .env.example 2>/dev/null
 find .github/workflows infra terraform k8s -maxdepth 3 -type f 2>/dev/null
 
-# 3. Quick sink & boundary surface scan on source code only (excluding .env* and build dirs)
-rg -n "(NEXT_PUBLIC_|process\.env\.|queryRawUnsafe|sql\.raw|child_process|subprocess\.run|shell=True|eval\(|dangerouslySetInnerHTML|rejectUnauthorized|pull_request_target)" --glob '!node_modules' --glob '!dist' --glob '!.env*'
+# 3. Quick sink & boundary surface scan on source code only (excluding .env* and secret assignments)
+rg -n "(NEXT_PUBLIC_|queryRawUnsafe|sql\.raw|child_process|subprocess\.run|shell=True|eval\(|dangerouslySetInnerHTML|rejectUnauthorized|pull_request_target)" --glob '!node_modules' --glob '!dist' --glob '!.env*'
 ```
 
 Classify the audit mode based on the scope explicitly selected by the user:

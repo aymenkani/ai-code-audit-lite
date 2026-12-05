@@ -18,7 +18,9 @@ npx ai-code-audit-lite scan . --diff --fail-on high
 # 3. Export SARIF 2.1.0 for GitHub Code Scanning
 npx ai-code-audit-lite scan . --sarif > ai-audit.sarif
 
-# 4. Install the 2 FREE Open-Core Agent Skills into your coding agent
+# 4. Install the 2 FREE Open-Core Agent Skills into Claude Code, Cursor, Codex, Antigravity, Gemini CLI, etc.
+npx skills add aymenkani/ai-code-audit-lite
+# Or using the built-in CLI installer:
 npx ai-code-audit-lite init --target claude   # or: cursor | codex | gemini | agents | all
 ```
 

@@ -109,17 +109,15 @@ When an LLM invents a helper package (e.g., `next-auth-rate-limiter`, `fastapi-j
 Run these checks on every newly introduced package in a PR diff:
 
 ```bash
-# 1. List newly added dependencies in the current PR
-git diff origin/main...HEAD -- package.json requirements.txt pyproject.toml
+# 1. List newly added dependencies in a user-selected local branch diff
+git diff main...HEAD -- package.json requirements.txt pyproject.toml
 
-# 2. Verify npm package existence, creation timestamp, maintainers, and lifecycle scripts
-npm view <pkg> name time.created time.modified maintainers dist-tags repository.url --json
-npm view <pkg> scripts --json  # Flag any `preinstall`, `install`, or `postinstall` script!
+# 2. After user approval (or run manually by the developer), verify package metadata & install scripts
+#    npm view <pkg> name time.created time.modified maintainers dist-tags repository.url --json
+#    npm view <pkg> scripts --json  # Flag any `preinstall`, `install`, or `postinstall` script!
+#    Or check https://pypi.org/project/<pkg>/ in browser / pip index versions <pkg>
 
-# 3. Verify PyPI package metadata, release count, and author/maintainer history
-curl -sS "https://pypi.org/pypi/<pkg>/json" | jq '{name: .info.name, author: .info.author, summary: .info.summary, first_release: (.releases | to_entries | first | .key)}'
-
-# 4. Enforce lockfile integrity and block arbitrary install scripts during verification
+# 3. Enforce lockfile integrity and block arbitrary install scripts during verification
 npm ci --ignore-scripts
 pip install --require-hashes -r requirements.lock
 ```

@@ -1,6 +1,6 @@
 {
   "name": "ai-code-audit-lite",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency CLI security scanner & Open-Core Agent Skills (Claude Code, Cursor, Codex) for catching AI-generated code traps, secret leaks, Next.js/MCP/SQL sinks, and CI/CD exploits.",
   "type": "module",
   "bin": {

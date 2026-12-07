@@ -4,3 +4,5 @@ node_modules/
 *.sarif
 *.tgz
 coverage/
+.agents/
+skills-lock.json

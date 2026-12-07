@@ -4,7 +4,7 @@ description: Audit AI-generated and vibe-coded repositories or pull requests for
 license: Apache-2.0
 compatibility: TypeScript/JavaScript, Node.js, Next.js, Python/FastAPI; Claude Code, Cursor, Copilot, Codex diffs
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: "AI-Assisted & Vibe-Coded Software Security Auditing"
   standards: "OWASP Top 10, CWE, SLSA"
 ---

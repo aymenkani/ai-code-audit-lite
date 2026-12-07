@@ -4,7 +4,7 @@ description: Orchestrate end-to-end repository security audits by mapping attack
 license: Apache-2.0
 compatibility: Claude Code, Cursor, Codex, Antigravity, Gemini CLI; TypeScript/Node.js, Next.js, Python, Docker, Terraform
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   domain: "Security Architecture, Threat Modeling & Audit Orchestration"
   standards: "OWASP ASVS 5.0, OWASP Top 10, OWASP LLM Top 10, CWE"
 ---
